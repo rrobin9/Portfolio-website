@@ -4,152 +4,150 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
+<!-- ==========================================================================
+     ROBIN SINGH — AI AGENT BUILDER
+     Static site. HTML + CSS + minimal JS. No build tools, no frameworks.
+     Works by opening index.html directly in a browser.
+
+     FILES
+       index.html  <- you are here (all content)
+       style.css   <- all styling
+       script.js   <- mobile nav toggle + form notice only
+
+     SECTION RHYTHM (light / dark alternating)
+       Nav .......... cream
+       Hero ......... cream
+       About ........ dark
+       Tech strip ... red      (contrast band against the dark about section)
+       Projects ..... cream
+       Contact ...... dark
+       Footer ....... dark
+
+     SEARCH FOR "PLACEHOLDER" TO FIND EVERYTHING THAT NEEDS REPLACING.
+     ========================================================================== -->
+
 <title>Robin Singh — AI Agent Builder</title>
-<meta name="description" content="Robin Singh builds production-grade agentic workflows for real estate. 20+ agentic systems shipped for real estate clients.">
+<meta name="description" content="Robin Singh builds production grade AI agents that take repetitive work off your team and run on their own with little to no supervision.">
 
-<!-- Open Graph: controls how the link looks when shared on WhatsApp / LinkedIn -->
-<meta property="og:title" content="Robin Singh — AI Agent Builder">
-<meta property="og:description" content="I build production-grade agentic workflows for real estate.">
-<meta property="og:type" content="website">
-<!-- PLACEHOLDER: add a share image once you have one, e.g.
-     <meta property="og:image" content="images/share.jpg"> -->
-
-<!-- Display face matches the rounded lettering in references/Hero.png -->
+<!-- Typography
+     Display : Baloo 2  — heavy, rounded, friendly (matches the hero reference)
+     Body    : Poppins  — neutral geometric sans for paragraphs
+     Change both here if you ever swap fonts. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-<!-- ==========================================================================
-     1. NAVIGATION BAR   (no reference screenshot — derived)
-     ========================================================================== -->
-<header class="nav" id="nav">
-  <div class="shell nav__inner">
 
-    <a class="nav__brand" href="#top" aria-label="Robin Singh — home">
-      <i aria-hidden="true"></i> Robin Singh
+<!-- ==========================================================================
+     1. NAVIGATION BAR
+     ========================================================================== -->
+<header class="nav">
+  <div class="wrap nav__inner">
+
+    <a class="nav__logo" href="#hero">
+      <span class="nav__dot" aria-hidden="true"></span>
+      Robin Singh
     </a>
 
-    <ul class="nav__links" id="nav-links">
-      <li><a href="#about">About</a></li>
-      <li><a href="#skills">What I Do</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#contact">Contact</a></li>
-      <li>
-        <a class="btn btn--primary nav__cta" href="https://wa.me/919990494272"
-           target="_blank" rel="noopener">WhatsApp me</a>
-      </li>
-    </ul>
-
-    <button class="nav__burger" id="nav-burger" type="button"
-            aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+    <!-- Mobile toggle, controlled by script.js -->
+    <button class="nav__toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navMenu">
       <span></span><span></span><span></span>
     </button>
+
+    <nav class="nav__menu" id="navMenu">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+      <!-- WhatsApp number appears in 3 places: nav, hero, contact. Update all 3. -->
+      <a class="btn btn--red btn--sm" href="https://wa.me/919990494272" target="_blank" rel="noopener">
+        WhatsApp me
+      </a>
+    </nav>
 
   </div>
 </header>
 
 
-<main id="top">
+<main>
 
 <!-- ==========================================================================
-     2. HERO   -> follows references/Hero.png
+     2. HERO SECTION
      ========================================================================== -->
-<section class="hero">
+<section class="hero" id="hero">
 
-  <!-- Large faint section number, as in the reference -->
-  <span class="hero__watermark" aria-hidden="true">01</span>
+  <!-- Rotated label pinned to the right edge (desktop only) -->
+  <span class="hero__side" aria-hidden="true">Agentic AI &middot; 2026</span>
 
-  <!-- Vertical hairline text on the right edge, as in the reference -->
-  <span class="hero__edge" aria-hidden="true">Agentic AI · 2026</span>
+  <div class="wrap hero__inner">
 
+    <!-- ---------- left: the pitch ---------- -->
+    <div class="hero__text">
 
-  <div class="shell">
-    <div class="hero__grid">
+      <p class="kicker">Robin Singh<span class="kicker__line"></span></p>
 
-      <!-- ---------- Hero copy ---------- -->
-      <div class="hero__copy">
+      <!-- decorative quote glyph, same as the reference -->
+      <span class="hero__quote" aria-hidden="true">&rdquo;</span>
 
-        <!-- Line-art doodles, as scattered in the reference -->
-        <svg class="hero__doodle hero__doodle--a" viewBox="0 0 40 32" fill="none" stroke="currentColor"
-             stroke-width="2" stroke-linecap="round" aria-hidden="true">
-          <rect x="2" y="4" width="26" height="18" rx="2.5"/>
-          <path d="M11 27h10M15 22v5M32 9l5-3M33 15h6M32 21l5 3"/>
-        </svg>
-        <svg class="hero__doodle hero__doodle--b" viewBox="0 0 32 32" fill="none" stroke="currentColor"
-             stroke-width="2" stroke-linecap="round" aria-hidden="true">
-          <path d="M3 20c5-13 11-13 16-6s8 6 11 1"/>
-          <path d="M26 14l5 2-1 5"/>
-        </svg>
-        <svg class="hero__doodle hero__doodle--c" viewBox="0 0 36 34" fill="none" stroke="currentColor"
-             stroke-width="2" stroke-linecap="round" aria-hidden="true">
-          <path d="M18 3v6M18 25v6M3 17h6M27 17h6M8 7l4 4M28 7l-4 4M8 27l4-4M28 27l-4-4"/>
-        </svg>
+      <p class="tagpill">AI Agent Builder</p>
 
-        <div class="hero__name">
-          <span class="label">Robin Singh</span>
-        </div>
+      <h1 class="hero__title">
+        I build production grade
+        <span class="mark">AI Agents</span>
+      </h1>
 
-        <span class="hero__quote" aria-hidden="true">&rdquo;</span>
+      <p class="hero__sub">
+        that take repetitive work off your team and run on their own
+        with little to no supervision.
+      </p>
 
-        <p class="hero__tagchip"><span class="pill-tag">AI Agent Builder</span></p>
-
-        <h1 class="hero__headline">
-          <span>I build production-grade</span>
-          <span><mark>agentic</mark> workflows</span>
-          <span>for real estate</span>
-        </h1>
-
-        <p class="hero__subline">
-          20+ agentic systems shipped for real estate clients — automating
-          manual work and driving more sales
-        </p>
-
-        <div class="hero__actions">
-          <!-- Primary action. WhatsApp is always the more prominent of the two. -->
-          <a class="btn btn--primary" href="https://wa.me/919990494272"
-             target="_blank" rel="noopener">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.97L2 22l5.25-1.38a9.9 9.9 0 004.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm5.8 14.03c-.24.68-1.4 1.3-1.93 1.35-.53.05-1.03.24-2.9-.61-2.25-1.02-3.66-3.4-3.77-3.55-.11-.16-.9-1.25-.9-2.38 0-1.13.6-1.69.81-1.92a.85.85 0 01.62-.29c.18 0 .35.01.5.01.16 0 .38-.06.58.45.21.53.7 1.79.76 1.92.06.13.1.28.01.44-.08.16-.16.26-.32.44-.16.18-.25.29-.36.47-.11.18-.24.37-.11.62.13.24.6 1.03 1.29 1.66.88.82 1.63 1.07 1.86 1.19.24.11.38.1.53-.06.15-.16.62-.72.79-.97.16-.24.33-.2.55-.12.22.08 1.42.67 1.66.79.24.13.4.19.46.29.06.11.06.63-.18 1.31z"/>
-            </svg>
-            WhatsApp me
-          </a>
-
-          <!-- PLACEHOLDER — BOOKING LINK: replace "#book-a-call" below with the
-               real booking URL when you have it. It also appears in the Contact
-               section further down. -->
-          <a class="btn btn--ghost-dark" href="#book-a-call">Book a call</a>
-        </div>
-
-      </div>
-
-      <!-- ---------- Hero portrait ----------
-           PLACEHOLDER — HERO PHOTO: replace the <div class="media__ph"> below
-           with e.g. <img src="images/robin.jpg" alt="Robin Singh">
-           (keep class="media__ph" off the img; the frame styling stays).
-           Position matches the reference: right-hand side, offset frame behind.
-      -->
-      <div class="hero__media">
-        <div class="media__ph">
-          <b>Your photo here</b>
-          Hero portrait &middot; portrait crop
-        </div>
+      <div class="hero__actions">
+        <a class="btn btn--red btn--lg" href="https://wa.me/919990494272" target="_blank" rel="noopener">
+          <svg class="ico" viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true">
+            <path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.65.08-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.06 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35zM12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.87 9.87 0 004.79 1.22h.01c5.46 0 9.9-4.44 9.9-9.9 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0012.04 2zm0 18.13h-.01a8.2 8.2 0 01-4.18-1.15l-.3-.18-3.11.82.83-3.04-.2-.31a8.17 8.17 0 01-1.25-4.36c0-4.53 3.7-8.22 8.23-8.22 2.2 0 4.26.86 5.81 2.41a8.16 8.16 0 012.41 5.82c0 4.54-3.7 8.21-8.23 8.21z"/>
+          </svg>
+          WhatsApp me
+        </a>
+        <a class="btn btn--outline btn--lg" href="#contact">Book a call</a>
       </div>
 
     </div>
 
-    <!-- ---------- Bottom row of the hero, as in the reference ---------- -->
-    <div class="hero__footrow">
-      <a class="hero__scroll" href="#about">
-        <i aria-hidden="true">&darr;</i> Scroll to read more
-      </a>
-      <p class="hero__meta">
-        Agentic systems for agencies,<br>
-        brokerages &amp; property firms
-      </p>
+    <!-- ---------- right: photo ---------- -->
+    <div class="hero__media">
+
+      <!-- decorative doodles -->
+      <svg class="doodle doodle--arrow" viewBox="0 0 60 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <path d="M4 30c8-18 26-24 40-14"/><path d="M36 10l8 6-9 5"/>
+      </svg>
+      <svg class="doodle doodle--screen" viewBox="0 0 56 46" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <rect x="6" y="4" width="44" height="30" rx="3"/><path d="M22 40h12M28 34v6"/>
+      </svg>
+      <svg class="doodle doodle--spark" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+        <path d="M20 3v8M20 29v8M3 20h8M29 20h8M8 8l6 6M26 26l6 6M32 8l-6 6M14 26l-6 6"/>
+      </svg>
+
+      <!-- big circle outline behind the photo -->
+      <span class="hero__circle" aria-hidden="true"></span>
+      <!-- offset solid card behind the photo -->
+      <span class="hero__shadowcard" aria-hidden="true"></span>
+
+      <!-- ----------------------------------------------------------------
+           PLACEHOLDER — HERO PHOTO
+           Replace this whole .frame block with:
+             <img class="frame" src="assets/robin.jpg" alt="Robin Singh">
+           Recommended: portrait crop, about 900 x 1150 px, .jpg or .webp
+           Keep the filename lowercase (GitHub Pages is case sensitive).
+           ---------------------------------------------------------------- -->
+      <div class="frame frame--empty">
+        <p class="frame__title">Your photo here</p>
+        <p class="frame__meta">Hero portrait &middot; portrait crop</p>
+      </div>
+
     </div>
 
   </div>
@@ -157,303 +155,399 @@
 
 
 <!-- ==========================================================================
-     3. ABOUT ME   -> follows the middle dark band of references/About me.png
+     3. ABOUT ME  —  Part 1: description + skills
      ========================================================================== -->
 <section class="about" id="about">
-  <div class="shell">
-    <div class="about__grid">
+  <div class="wrap about__inner">
 
-      <div class="about__copy">
-        <span class="label">Hello</span>
-        <h2 class="about__title">I'm an <em>agentic AI</em> developer</h2>
+    <!-- ---------- left: copy + skills ---------- -->
+    <div class="about__text">
 
-        <p class="about__body">
-          I build autonomous systems that take over manual workflows from
-          start to finish. The systems I ship lift productivity and sales
-          while cutting labour costs. My focus is real estate — agencies,
-          brokerages and property firms.
-        </p>
-        <p class="about__body">
-          I automate the repetitive work that slows those teams down, so the
-          people in them spend their time on clients instead of admin. So far
-          I have shipped 20+ agentic systems for real estate clients.
-        </p>
+      <p class="kicker kicker--onDark">Hello</p>
 
-        <!-- Tick-marked stat list, as in the reference band.
-             Only the "20+" figure is a real, supplied number. -->
-        <ul class="stats">
-          <li>
-            <span class="tick" aria-hidden="true">&check;</span>
-            <span class="num">20+</span>
-            <span class="what">Agentic systems shipped</span>
-          </li>
+      <h2 class="about__title">
+        I&rsquo;m <span class="red">Robin Singh</span>
+      </h2>
 
-          <!-- PLACEHOLDER — STATS: two spare rows in the reference's style.
-               Fill in real figures or delete these two <li> blocks entirely. -->
-          <li class="is-placeholder">
-            <span class="tick" aria-hidden="true">&check;</span>
-            <span class="num">00+</span>
-            <span class="what">Second figure — your text here</span>
-          </li>
-          <li class="is-placeholder">
-            <span class="tick" aria-hidden="true">&check;</span>
-            <span class="num">00+</span>
-            <span class="what">Third figure — your text here</span>
-          </li>
-        </ul>
-      </div>
+      <p class="about__copy">
+        I build agentic AI workflows that automate repetitive, manual and
+        unproductive tasks of a business that eat hours every week quietly.
+        The agentic workflows cut down costs, drive revenue and boost up your
+        productivity. I have worked across different industries and a variety
+        of use cases to solve their problem using AI.
+      </p>
 
-      <!-- PLACEHOLDER — ABOUT PHOTO: replace the media__ph div with your image. -->
-      <div class="about__media">
-        <svg class="about__flourish about__flourish--top" viewBox="0 0 40 30" fill="none"
-             stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
-          <path d="M4 24 L12 6"/><path d="M18 26 L22 4"/><path d="M32 22 L36 10"/>
-        </svg>
+      <!-- Skills, as the check rows from the reference -->
+      <ul class="skills">
 
-        <div class="media__ph">
-          <b>Your photo here</b>
-          About portrait &middot; portrait crop
-        </div>
+        <li class="skill">
+          <span class="skill__check skill__check--on" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5.2 5.2L20 7"/></svg>
+          </span>
+          <span class="skill__body">
+            <strong>Conversational agents</strong>
+            WhatsApp, web chat, enquiry handling on other platforms,
+            appointment booking, lead qualification
+          </span>
+        </li>
 
-        <svg class="about__flourish about__flourish--bottom" viewBox="0 0 40 24" fill="none"
-             stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
-          <path d="M3 8 C14 2, 28 2, 37 8"/><path d="M3 17 C14 11, 28 11, 37 17"/>
-        </svg>
+        <li class="skill">
+          <span class="skill__check" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5.2 5.2L20 7"/></svg>
+          </span>
+          <span class="skill__body">
+            <strong>Workflow automation &amp; integrations</strong>
+            Connecting different stacks, CRMs, emails, calendar etc.
+          </span>
+        </li>
+
+        <li class="skill">
+          <span class="skill__check" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5.2 5.2L20 7"/></svg>
+          </span>
+          <span class="skill__body">
+            <strong>Research and enrichment agents</strong>
+            Pulling data from the web and APIs, structuring them
+          </span>
+        </li>
+
+        <li class="skill">
+          <span class="skill__check" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5.2 5.2L20 7"/></svg>
+          </span>
+          <span class="skill__body">
+            <strong>Document &amp; knowledge systems</strong>
+            RAG over a company&rsquo;s documents, contracts etc, invoicing
+            agents, internal Q&amp;A assistants
+          </span>
+        </li>
+
+        <li class="skill">
+          <span class="skill__check" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5.2 5.2L20 7"/></svg>
+          </span>
+          <span class="skill__body">
+            <strong>Custom internal tools</strong>
+            Dashboards and apps built around that agent
+          </span>
+        </li>
+
+      </ul>
+    </div>
+
+    <!-- ---------- right: photo ---------- -->
+    <div class="about__media">
+
+      <svg class="doodle doodle--slashes" viewBox="0 0 40 30" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true">
+        <path d="M6 24L12 5M19 24L25 5M32 24L38 5"/>
+      </svg>
+      <svg class="doodle doodle--curves" viewBox="0 0 50 26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true">
+        <path d="M3 20c10-12 34-12 44 0M9 6c8-5 24-5 32 0"/>
+      </svg>
+
+      <!-- ----------------------------------------------------------------
+           PLACEHOLDER — ABOUT PHOTO
+           Replace with:  <img class="frame" src="assets/robin-about.jpg" alt="Robin Singh">
+           ---------------------------------------------------------------- -->
+      <div class="frame frame--empty frame--onDark">
+        <p class="frame__title">Your photo here</p>
+        <p class="frame__meta">About portrait &middot; portrait crop</p>
       </div>
 
     </div>
+
   </div>
 </section>
 
 
 <!-- ==========================================================================
-     4. SKILLS / WHAT I DO   (no reference screenshot — derived)
-     Part 1 = capabilities as outcomes (leads, larger).
-     Part 2 = technologies (secondary, smaller strip).
+     3b. TECH STACK STRIP  —  About me, Part 2
+     Red band. Deliberately the loudest thing on the page so it separates the
+     dark about section from the cream projects section.
      ========================================================================== -->
-<section class="skills" id="skills">
-  <div class="shell">
-
-    <div class="skills__head">
-      <div>
-        <span class="label">What I do</span>
-        <h2 class="skills__title">Built to remove manual work</h2>
-      </div>
-    </div>
-
-    <!-- Part 1 — capabilities, written as outcomes -->
-    <ul class="caps">
-      <li><p>I build agentic AI solutions across different use cases and industries</p></li>
-      <li><p>I automate manual real estate workflows end to end</p></li>
-      <li><p>I build systems that increase sales productivity and cut labour cost</p></li>
-    </ul>
-
-    <!-- Part 2 — technologies -->
-    <p class="label tech__label">Technologies</p>
-    <ul class="tech">
-      <li>Claude Code</li>
-      <li>RAG</li>
-      <li>MCP</li>
-      <li>Python</li>
-      <li>FastAPI</li>
+<section class="strip" aria-label="Tech stack">
+  <div class="wrap strip__inner">
+    <p class="strip__label">Tech stack<br><span>I work with</span></p>
+    <ul class="strip__list">
+      <li>Python / FastAPI</li>
       <li>React</li>
-      <li>Next.js</li>
-      <li>Agentic AI</li>
+      <li>PostgreSQL</li>
+      <li>APIs</li>
+      <li>Claude Code</li>
+      <li>Codex</li>
+      <li>Cursor</li>
+      <li>Antigravity</li>
       <li>Hermes Agent</li>
+      <li>Open Claw</li>
+      <li>n8n</li>
+      <li>Railway</li>
+      <li>Vercel</li>
     </ul>
-
   </div>
 </section>
 
 
 <!-- ==========================================================================
-     5. PROJECTS   -> follows the middle band of references/Projects.png
-     --------------------------------------------------------------------------
-     PLACEHOLDER — ALL SIX CARDS: every project name, description, problem,
-     tool list, link and thumbnail below is placeholder text. Each card keeps
-     the same five slots, so you can replace the words in place:
-         1. Project name        (.card__name)
-         2. One-line descriptor (.card__desc)
-         3. The problem solved  (first .card__detail)
-         4. What I used         (second .card__detail)
-         5. A link              (.card__cta href)
+     4. PROJECTS SECTION  —  sticky intro on the left, 6 cards on the right
+
+     TO EDIT A CARD replace these 6 fields:
+       1. .pcard__num      -> 01 / 02 ...
+       2. .pcard__name     -> project name
+       3. .pcard__desc     -> one line description
+       4. .pcard__shot     -> swap the div for <img src="assets/project-1.jpg" alt="">
+       5. THE PROBLEM text -> what problem it solved
+       6. WHAT I USED text -> tech stack used
+       7. .pcard__link href-> link to the project
      ========================================================================== -->
 <section class="projects" id="projects">
-  <div class="shell">
-    <div class="projects__layout">
+  <div class="wrap projects__inner">
 
-      <!-- Left intro column, as in the reference -->
-      <div class="projects__intro">
-        <span class="label">Selected<br>Projects</span>
-        <p>Agentic systems built for real estate teams, and the manual work each one replaced.</p>
-        <a class="projects__link" href="https://wa.me/919990494272"
-           target="_blank" rel="noopener">Ask about a project &rarr;</a>
+    <!-- ---------- left: sticky intro ---------- -->
+    <aside class="projects__intro">
+      <p class="kicker">Selected projects<span class="kicker__line"></span></p>
+
+      <h2 class="projects__title">
+        Projects I have<br>worked <span class="mark mark--sm">on</span>
+      </h2>
+
+      <p class="projects__copy">
+        Agents and automations I have shipped across different industries and
+        use cases, and the manual work each one replaced.
+      </p>
+
+      <!-- decorative counter block -->
+      <div class="counter">
+        <span class="counter__num">06</span>
+        <span class="counter__label">Projects<br>showcased</span>
       </div>
 
-      <!-- Six cards -->
-      <div class="projects__grid">
+      <a class="arrowlink" href="#contact">
+        Ask about a project
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
+      </a>
 
-        <!-- ---- Project 01 ---- -->
-        <article class="card">
-          <div class="card__top">
-            <span class="card__no">01</span>
-            <h3 class="card__name">Project name</h3>
-          </div>
-          <p class="card__desc">One-line description of what this system does.</p>
-          <span class="card__rule" aria-hidden="true"></span>
-          <div class="card__thumb media__ph"><b>Screenshot</b></div>
-          <p class="card__detail"><strong>The problem</strong>What manual process this replaced.</p>
-          <p class="card__detail"><strong>What I used</strong>Tools and tech used here.</p>
-          <a class="card__cta" href="#project-01-link">View project</a>
-        </article>
+      <svg class="doodle doodle--spark doodle--introspark" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+        <path d="M20 3v8M20 29v8M3 20h8M29 20h8M8 8l6 6M26 26l6 6M32 8l-6 6M14 26l-6 6"/>
+      </svg>
+    </aside>
 
-        <!-- ---- Project 02 ---- -->
-        <article class="card">
-          <div class="card__top">
-            <span class="card__no">02</span>
-            <h3 class="card__name">Project name</h3>
-          </div>
-          <p class="card__desc">One-line description of what this system does.</p>
-          <span class="card__rule" aria-hidden="true"></span>
-          <div class="card__thumb media__ph"><b>Screenshot</b></div>
-          <p class="card__detail"><strong>The problem</strong>What manual process this replaced.</p>
-          <p class="card__detail"><strong>What I used</strong>Tools and tech used here.</p>
-          <a class="card__cta" href="#project-02-link">View project</a>
-        </article>
+    <!-- ---------- right: the grid ---------- -->
+    <div class="pgrid">
 
-        <!-- ---- Project 03 ---- -->
-        <article class="card">
-          <div class="card__top">
-            <span class="card__no">03</span>
-            <h3 class="card__name">Project name</h3>
-          </div>
-          <p class="card__desc">One-line description of what this system does.</p>
-          <span class="card__rule" aria-hidden="true"></span>
-          <div class="card__thumb media__ph"><b>Screenshot</b></div>
-          <p class="card__detail"><strong>The problem</strong>What manual process this replaced.</p>
-          <p class="card__detail"><strong>What I used</strong>Tools and tech used here.</p>
-          <a class="card__cta" href="#project-03-link">View project</a>
-        </article>
+      <!-- ============ PROJECT 01 — PLACEHOLDER ============ -->
+      <article class="pcard">
+        <p class="pcard__head"><span class="pcard__num">01</span> <span class="pcard__name">Project Name</span></p>
+        <p class="pcard__desc">One line description of what this system does.</p>
+        <span class="pcard__rule"></span>
 
-        <!-- ---- Project 04 ---- -->
-        <article class="card">
-          <div class="card__top">
-            <span class="card__no">04</span>
-            <h3 class="card__name">Project name</h3>
-          </div>
-          <p class="card__desc">One-line description of what this system does.</p>
-          <span class="card__rule" aria-hidden="true"></span>
-          <div class="card__thumb media__ph"><b>Screenshot</b></div>
-          <p class="card__detail"><strong>The problem</strong>What manual process this replaced.</p>
-          <p class="card__detail"><strong>What I used</strong>Tools and tech used here.</p>
-          <a class="card__cta" href="#project-04-link">View project</a>
-        </article>
+        <!-- PLACEHOLDER — swap for <img src="assets/project-1.jpg" alt=""> -->
+        <div class="pcard__shot"><span>Screenshot</span></div>
 
-        <!-- ---- Project 05 ---- -->
-        <article class="card">
-          <div class="card__top">
-            <span class="card__no">05</span>
-            <h3 class="card__name">Project name</h3>
-          </div>
-          <p class="card__desc">One-line description of what this system does.</p>
-          <span class="card__rule" aria-hidden="true"></span>
-          <div class="card__thumb media__ph"><b>Screenshot</b></div>
-          <p class="card__detail"><strong>The problem</strong>What manual process this replaced.</p>
-          <p class="card__detail"><strong>What I used</strong>Tools and tech used here.</p>
-          <a class="card__cta" href="#project-05-link">View project</a>
-        </article>
+        <p class="pcard__label">The problem</p>
+        <p class="pcard__val">What manual process this replaced.</p>
 
-        <!-- ---- Project 06 ---- -->
-        <article class="card">
-          <div class="card__top">
-            <span class="card__no">06</span>
-            <h3 class="card__name">Project name</h3>
-          </div>
-          <p class="card__desc">One-line description of what this system does.</p>
-          <span class="card__rule" aria-hidden="true"></span>
-          <div class="card__thumb media__ph"><b>Screenshot</b></div>
-          <p class="card__detail"><strong>The problem</strong>What manual process this replaced.</p>
-          <p class="card__detail"><strong>What I used</strong>Tools and tech used here.</p>
-          <a class="card__cta" href="#project-06-link">View project</a>
-        </article>
+        <p class="pcard__label">What I used</p>
+        <p class="pcard__val">Tools and tech used here.</p>
 
-      </div>
+        <a class="pcard__link" href="#" target="_blank" rel="noopener">View project</a>
+      </article>
+
+      <!-- ============ PROJECT 02 — PLACEHOLDER ============ -->
+      <article class="pcard">
+        <p class="pcard__head"><span class="pcard__num">02</span> <span class="pcard__name">Project Name</span></p>
+        <p class="pcard__desc">One line description of what this system does.</p>
+        <span class="pcard__rule"></span>
+
+        <div class="pcard__shot"><span>Screenshot</span></div>
+
+        <p class="pcard__label">The problem</p>
+        <p class="pcard__val">What manual process this replaced.</p>
+
+        <p class="pcard__label">What I used</p>
+        <p class="pcard__val">Tools and tech used here.</p>
+
+        <a class="pcard__link" href="#" target="_blank" rel="noopener">View project</a>
+      </article>
+
+      <!-- ============ PROJECT 03 — PLACEHOLDER ============ -->
+      <article class="pcard">
+        <p class="pcard__head"><span class="pcard__num">03</span> <span class="pcard__name">Project Name</span></p>
+        <p class="pcard__desc">One line description of what this system does.</p>
+        <span class="pcard__rule"></span>
+
+        <div class="pcard__shot"><span>Screenshot</span></div>
+
+        <p class="pcard__label">The problem</p>
+        <p class="pcard__val">What manual process this replaced.</p>
+
+        <p class="pcard__label">What I used</p>
+        <p class="pcard__val">Tools and tech used here.</p>
+
+        <a class="pcard__link" href="#" target="_blank" rel="noopener">View project</a>
+      </article>
+
+      <!-- ============ PROJECT 04 — PLACEHOLDER ============ -->
+      <article class="pcard">
+        <p class="pcard__head"><span class="pcard__num">04</span> <span class="pcard__name">Project Name</span></p>
+        <p class="pcard__desc">One line description of what this system does.</p>
+        <span class="pcard__rule"></span>
+
+        <div class="pcard__shot"><span>Screenshot</span></div>
+
+        <p class="pcard__label">The problem</p>
+        <p class="pcard__val">What manual process this replaced.</p>
+
+        <p class="pcard__label">What I used</p>
+        <p class="pcard__val">Tools and tech used here.</p>
+
+        <a class="pcard__link" href="#" target="_blank" rel="noopener">View project</a>
+      </article>
+
+      <!-- ============ PROJECT 05 — PLACEHOLDER ============ -->
+      <article class="pcard">
+        <p class="pcard__head"><span class="pcard__num">05</span> <span class="pcard__name">Project Name</span></p>
+        <p class="pcard__desc">One line description of what this system does.</p>
+        <span class="pcard__rule"></span>
+
+        <div class="pcard__shot"><span>Screenshot</span></div>
+
+        <p class="pcard__label">The problem</p>
+        <p class="pcard__val">What manual process this replaced.</p>
+
+        <p class="pcard__label">What I used</p>
+        <p class="pcard__val">Tools and tech used here.</p>
+
+        <a class="pcard__link" href="#" target="_blank" rel="noopener">View project</a>
+      </article>
+
+      <!-- ============ PROJECT 06 — PLACEHOLDER ============ -->
+      <article class="pcard">
+        <p class="pcard__head"><span class="pcard__num">06</span> <span class="pcard__name">Project Name</span></p>
+        <p class="pcard__desc">One line description of what this system does.</p>
+        <span class="pcard__rule"></span>
+
+        <div class="pcard__shot"><span>Screenshot</span></div>
+
+        <p class="pcard__label">The problem</p>
+        <p class="pcard__val">What manual process this replaced.</p>
+
+        <p class="pcard__label">What I used</p>
+        <p class="pcard__val">Tools and tech used here.</p>
+
+        <a class="pcard__link" href="#" target="_blank" rel="noopener">View project</a>
+      </article>
+
     </div>
   </div>
 </section>
 
 
 <!-- ==========================================================================
-     6. CONTACT / CTA   -> replicates references/Contact.png
+     5. CONTACT ME SECTION
      ========================================================================== -->
 <section class="contact" id="contact">
-  <div class="shell">
+  <div class="wrap">
 
-    <p class="label contact__label">Need an AI agent builder?</p>
+    <p class="contact__kicker">Need an AI Agent Builder?</p>
+    <h2 class="contact__title">Let&rsquo;s work together.</h2>
 
-    <h2 class="contact__title">Let's work together.</h2>
-
-    <!-- Both actions inside one outlined container, as in the reference.
-         WhatsApp stays the prominent one. -->
-    <div class="contact__actions">
-      <a class="btn btn--primary" href="https://wa.me/919990494272"
-         target="_blank" rel="noopener">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.97L2 22l5.25-1.38a9.9 9.9 0 004.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm5.8 14.03c-.24.68-1.4 1.3-1.93 1.35-.53.05-1.03.24-2.9-.61-2.25-1.02-3.66-3.4-3.77-3.55-.11-.16-.9-1.25-.9-2.38 0-1.13.6-1.69.81-1.92a.85.85 0 01.62-.29c.18 0 .35.01.5.01.16 0 .38-.06.58.45.21.53.7 1.79.76 1.92.06.13.1.28.01.44-.08.16-.16.26-.32.44-.16.18-.25.29-.36.47-.11.18-.24.37-.11.62.13.24.6 1.03 1.29 1.66.88.82 1.63 1.07 1.86 1.19.24.11.38.1.53-.06.15-.16.62-.72.79-.97.16-.24.33-.2.55-.12.22.08 1.42.67 1.66.79.24.13.4.19.46.29.06.11.06.63-.18 1.31z"/>
+    <!-- Two-option pill -->
+    <div class="pill">
+      <a class="pill__btn pill__btn--red" href="https://wa.me/919990494272" target="_blank" rel="noopener">
+        <svg class="ico" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+          <path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.65.08-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.06 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35zM12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.87 9.87 0 004.79 1.22h.01c5.46 0 9.9-4.44 9.9-9.9 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0012.04 2zm0 18.13h-.01a8.2 8.2 0 01-4.18-1.15l-.3-.18-3.11.82.83-3.04-.2-.31a8.17 8.17 0 01-1.25-4.36c0-4.53 3.7-8.22 8.23-8.22 2.2 0 4.26.86 5.81 2.41a8.16 8.16 0 012.41 5.82c0 4.54-3.7 8.21-8.23 8.21z"/>
         </svg>
         WhatsApp me
       </a>
-
-      <!-- PLACEHOLDER — BOOKING LINK (2nd of 2): replace "#book-a-call". -->
-      <a class="btn btn--ghost-light" href="#book-a-call">Book a call</a>
+      <a class="pill__btn pill__btn--ghost" href="#bookacall">Book a call</a>
     </div>
 
-    <!-- Email + phone row, as in the reference -->
-    <div class="contact__direct">
-      <a href="mailto:robin.singh0189@gmail.com">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-             stroke-width="1.8" aria-hidden="true">
-          <rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/>
-          <path d="M3 6l9 7 9-7"/>
-        </svg>
-        robin.singh0189@gmail.com
-      </a>
-
-      <a href="https://wa.me/919990494272" target="_blank" rel="noopener">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-             stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-          <path d="M5 3.5h3l1.6 4-2 1.4a12 12 0 006.5 6.5l1.4-2 4 1.6v3a2 2 0 01-2.2 2A16.5 16.5 0 013 5.7 2 2 0 015 3.5z"/>
-        </svg>
-        +91 99904 94272
-      </a>
-    </div>
-
-    <!-- Social cells, as in the reference.
-         PLACEHOLDER — SOCIAL LINKS: replace both "#" hrefs and the handles. -->
-    <ul class="socials">
+    <!-- Direct contact line -->
+    <ul class="reachrow">
       <li>
-        <a href="#linkedin-url">
-          <span>
-            <span class="who">LinkedIn</span>
-            <span class="handle">your-linkedin-handle</span>
-          </span>
-          <span class="icon" aria-hidden="true">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M4.98 3.5a2.5 2.5 0 100 5 2.5 2.5 0 000-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.5 4.78 5.76V21h-4v-5.5c0-1.31-.02-3-1.85-3-1.86 0-2.14 1.42-2.14 2.9V21H9z"/>
-            </svg>
+        <svg class="ico ico--red" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="M3 7l9 6 9-6"/></svg>
+        <!-- PLACEHOLDER — put your real email address here (2 spots: href and text) -->
+        <a href="mailto:your-email@example.com">your-email@example.com</a>
+      </li>
+      <li>
+        <svg class="ico ico--red" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 5.5C4 4.7 4.7 4 5.5 4h2.2c.7 0 1.3.5 1.4 1.2l.6 3a1.5 1.5 0 01-.7 1.6L7.6 10.7a12 12 0 005.7 5.7l.9-1.4a1.5 1.5 0 011.6-.7l3 .6c.7.1 1.2.7 1.2 1.4v2.2c0 .8-.7 1.5-1.5 1.5A15.5 15.5 0 014 5.5z"/></svg>
+        <a href="tel:+919990494272">+91 99904 94272</a>
+      </li>
+    </ul>
+
+    <!-- ------------------------------------------------------------------
+         BOOK A CALL FORM
+
+         PLACEHOLDER — this form is not connected to anything yet.
+         To receive real enquiries, pick a free static-site form service
+         (Formspree, Getform, Web3Forms), then:
+           1. set   action="https://formspree.io/f/YOUR_ID"
+           2. set   method="post"
+           3. delete the form handler block at the bottom of script.js
+         ------------------------------------------------------------------ -->
+    <form class="form" id="bookacall" action="#" novalidate>
+
+      <p class="form__head">Book a call</p>
+
+      <div class="form__row">
+        <div class="field">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" placeholder="Your full name" required>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="you@company.com" required>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="phone">Contact number</label>
+        <input type="tel" id="phone" name="phone" placeholder="Include your country code" required>
+      </div>
+
+      <div class="field">
+        <label for="requirements">Specify requirements</label>
+        <textarea id="requirements" name="requirements" rows="5"
+          placeholder="What repetitive work would you like to automate?" required></textarea>
+      </div>
+
+      <button class="btn btn--red btn--lg btn--full" type="submit">Book a call</button>
+      <p class="form__note" id="formNote" role="status"></p>
+
+    </form>
+
+    <!-- Social cards
+         PLACEHOLDER — all four hrefs are "#". Add your real profile URLs. -->
+    <ul class="sociallist">
+      <li>
+        <a href="#" target="_blank" rel="noopener">
+          <span class="sociallist__txt"><strong>GitHub</strong>your-github-handle</span>
+          <span class="sociallist__ico">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.73.5.9 5.33.9 11.6c0 4.9 3.17 9.05 7.57 10.52.55.1.76-.24.76-.53l-.02-1.86c-3.08.67-3.73-1.49-3.73-1.49-.5-1.29-1.23-1.63-1.23-1.63-1.01-.69.08-.67.08-.67 1.11.08 1.7 1.15 1.7 1.15.99 1.7 2.6 1.21 3.23.93.1-.72.39-1.21.7-1.49-2.46-.28-5.05-1.23-5.05-5.48 0-1.21.43-2.2 1.14-2.98-.11-.28-.5-1.41.11-2.94 0 0 .93-.3 3.05 1.14a10.5 10.5 0 015.56 0c2.12-1.44 3.05-1.14 3.05-1.14.61 1.53.22 2.66.11 2.94.71.78 1.14 1.77 1.14 2.98 0 4.26-2.6 5.19-5.07 5.47.4.35.76 1.03.76 2.08l-.01 3.08c0 .29.2.64.77.53 4.4-1.47 7.56-5.62 7.56-10.52C23.1 5.33 18.27.5 12 .5z"/></svg>
           </span>
         </a>
       </li>
       <li>
-        <a href="#github-url">
-          <span>
-            <span class="who">GitHub</span>
-            <span class="handle">your-github-handle</span>
+        <a href="#" target="_blank" rel="noopener">
+          <span class="sociallist__txt"><strong>LinkedIn</strong>your-linkedin-handle</span>
+          <span class="sociallist__ico">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 11-.02 5 2.5 2.5 0 01.02-5zM3 9.5h4v11H3v-11zm7 0h3.83v1.5h.05c.53-.95 1.83-1.96 3.77-1.96 4.03 0 4.78 2.5 4.78 5.76v5.7h-4v-5.05c0-1.2-.02-2.76-1.75-2.76-1.75 0-2.02 1.3-2.02 2.67v5.14h-4v-11z"/></svg>
           </span>
-          <span class="icon" aria-hidden="true">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 2a10 10 0 00-3.16 19.5c.5.08.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 015 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.85v2.74c0 .27.18.57.69.48A10 10 0 0012 2z"/>
-            </svg>
+        </a>
+      </li>
+      <li>
+        <a href="#" target="_blank" rel="noopener">
+          <span class="sociallist__txt"><strong>Instagram</strong>your-instagram-handle</span>
+          <span class="sociallist__ico">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.2" fill="currentColor" stroke="none"/></svg>
+          </span>
+        </a>
+      </li>
+      <li>
+        <a href="#" target="_blank" rel="noopener">
+          <span class="sociallist__txt"><strong>X</strong>your-x-handle</span>
+          <span class="sociallist__ico">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M17.53 3h3.05l-6.66 7.61L21.75 21h-6.13l-4.8-6.28L5.32 21H2.26l7.12-8.14L2.25 3h6.29l4.34 5.74L17.53 3z"/></svg>
           </span>
         </a>
       </li>
@@ -466,16 +560,18 @@
 
 
 <!-- ==========================================================================
-     7. FOOTER   (no reference screenshot — derived, minimal)
+     6. FOOTER STRIP
      ========================================================================== -->
 <footer class="footer">
-  <div class="shell footer__inner">
-    <span class="footer__name">Robin Singh</span>
-    <span>&copy; <span id="year">2026</span> Robin Singh</span>
+  <div class="wrap footer__inner">
+    <p class="footer__name">Robin Singh</p>
+    <p class="footer__copy">&copy; 2026 Robin Singh</p>
+    <!-- PLACEHOLDER — same social URLs as above -->
     <ul class="footer__links">
-      <!-- PLACEHOLDER — SOCIAL LINKS (2nd of 2) -->
-      <li><a href="#linkedin-url">LinkedIn</a></li>
-      <li><a href="#github-url">GitHub</a></li>
+      <li><a href="#" target="_blank" rel="noopener">GitHub</a></li>
+      <li><a href="#" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href="#" target="_blank" rel="noopener">Instagram</a></li>
+      <li><a href="#" target="_blank" rel="noopener">X</a></li>
       <li><a href="https://wa.me/919990494272" target="_blank" rel="noopener">WhatsApp</a></li>
     </ul>
   </div>

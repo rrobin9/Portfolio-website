@@ -1,0 +1,931 @@
+/* ==========================================================================
+   ROBIN SINGH — AI AGENT BUILDER
+   Stylesheet
+
+   CONTENTS
+     01. Design tokens
+     02. Reset & base
+     03. Shared components (kicker, buttons, doodles, photo frames)
+     04. Navigation
+     05. Hero            (cream)
+     06. About me        (dark)
+     07. Tech stack strip(red)
+     08. Projects        (cream)
+     09. Contact         (dark)
+     10. Footer          (dark)
+     11. Responsive
+   ========================================================================== */
+
+
+/* ==========================================================================
+   01. DESIGN TOKENS
+   ========================================================================== */
+:root {
+
+  /* Light sections */
+  --cream:     #e8e5e0;
+  --cream-2:   #dcd8d1;   /* offset card behind the hero photo */
+  --cream-3:   #cfcac2;   /* hairlines on cream */
+
+  /* Dark sections */
+  --ink:       #14120f;
+  --ink-2:     #1d1a16;
+  --ink-line:  rgba(255, 255, 255, 0.12);
+
+  /* Accent */
+  --red:       #e0322a;
+  --red-dark:  #c1281f;
+
+  /* Text on cream */
+  --on-cream:      #17150f;
+  --on-cream-mid:  #5d5850;
+  --on-cream-dim:  #8b857b;
+
+  /* Text on dark */
+  --on-dark:      #f4f1ea;
+  --on-dark-mid:  #b3aca1;
+  --on-dark-dim:  #7d766c;
+
+  /* Type */
+  --display: 'Baloo 2', 'Trebuchet MS', Verdana, sans-serif;
+  --body:    'Poppins', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+
+  /* Rhythm */
+  --section-y: clamp(5rem, 10vw, 8.5rem);
+  --wrap:      1240px;
+  --gutter:    clamp(1.25rem, 5vw, 3.5rem);
+}
+
+
+/* ==========================================================================
+   02. RESET & BASE
+   ========================================================================== */
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;      /* clears the fixed nav on anchor jumps */
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--cream);
+  color: var(--on-cream);
+  font-family: var(--body);
+  font-size: 17px;
+  line-height: 1.7;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img { display: block; max-width: 100%; height: auto; }
+ul  { list-style: none; }
+a   { color: inherit; text-decoration: none; }
+button, input, textarea { font: inherit; color: inherit; }
+
+:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; border-radius: 4px; }
+
+.wrap {
+  width: 100%;
+  max-width: var(--wrap);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+
+/* ==========================================================================
+   03. SHARED COMPONENTS
+   ========================================================================== */
+
+/* -------- Kicker: small tracked label above a heading -------- */
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-family: var(--body);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--on-cream-dim);
+}
+.kicker__line {
+  flex: 1;
+  max-width: 90px;
+  height: 1px;
+  background: var(--cream-3);
+}
+.kicker--onDark { color: var(--on-dark-dim); }
+
+/* -------- Red highlight behind a word, as in the reference -------- */
+.mark {
+  display: inline-block;
+  background: var(--red);
+  color: #fff;
+  border-radius: 999px;
+  padding: 0 0.42em 0.08em;
+  /* pulls the pill tight against the surrounding line */
+  margin-inline: -0.06em;
+}
+.mark--sm { padding: 0 0.36em 0.06em; }
+
+.red { color: var(--red); }
+
+/* -------- Small red tag pill -------- */
+.tagpill {
+  display: inline-block;
+  background: var(--red);
+  color: #fff;
+  font-family: var(--display);
+  font-size: 1.02rem;
+  font-weight: 600;
+  font-style: italic;
+  line-height: 1;
+  border-radius: 999px;
+  padding: 0.5rem 1.1rem 0.62rem;
+  margin-bottom: 1.4rem;
+}
+
+/* -------- Buttons -------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  font-family: var(--display);
+  font-weight: 600;
+  line-height: 1;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color .18s ease, color .18s ease, border-color .18s ease;
+}
+.btn--red {
+  background: var(--red);
+  border-color: var(--red);
+  color: #fff;
+  padding: 0.85rem 1.5rem 0.95rem;
+  font-size: 1.02rem;
+}
+.btn--red:hover { background: var(--red-dark); border-color: var(--red-dark); }
+
+.btn--outline {
+  background: transparent;
+  border-color: var(--on-cream);
+  color: var(--on-cream);
+  padding: 0.85rem 1.5rem 0.95rem;
+  font-size: 1.02rem;
+}
+.btn--outline:hover { background: var(--on-cream); color: var(--cream); }
+
+.btn--sm  { padding: 0.6rem 1.15rem 0.7rem; font-size: 0.95rem; }
+.btn--lg  { padding: 0.95rem 1.9rem 1.05rem; font-size: 1.08rem; }
+.btn--full{ width: 100%; }
+
+.ico { flex: none; }
+.ico--red { color: var(--red); }
+
+/* -------- Hand-drawn doodles -------- */
+.doodle { position: absolute; pointer-events: none; }
+
+/* -------- Photo frames (shared by hero + about) -------- */
+.frame {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: 18px;
+  object-fit: cover;
+}
+/* Placeholder look — delete once a real <img class="frame"> is in place */
+.frame--empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 2px dashed var(--on-cream-dim);
+  background: rgba(255, 255, 255, 0.18);
+  text-align: center;
+  padding: 1.5rem;
+}
+.frame__title {
+  font-family: var(--display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.frame__meta {
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--on-cream-mid);
+}
+.frame--onDark { border-color: var(--on-dark-dim); background: rgba(255,255,255,0.03); }
+.frame--onDark .frame__title { color: var(--on-dark); }
+.frame--onDark .frame__meta  { color: var(--on-dark-dim); }
+
+
+/* ==========================================================================
+   04. NAVIGATION
+   ========================================================================== */
+.nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  background: rgba(232, 229, 224, 0.9);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--cream-3);
+}
+.nav__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 72px;
+}
+.nav__logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--display);
+  font-size: 1.28rem;
+  font-weight: 700;
+}
+.nav__dot { width: 9px; height: 9px; background: var(--red); border-radius: 50%; }
+
+.nav__menu { display: flex; align-items: center; gap: 2rem; }
+.nav__menu a {
+  font-family: var(--display);
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--on-cream);
+  transition: color .18s ease;
+}
+.nav__menu a:hover { color: var(--red); }
+.nav__menu .btn:hover { color: #fff; }   /* keep the pill's own colours */
+
+.nav__toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 44px; height: 44px;
+  padding: 0 9px;
+  background: none;
+  border: 2px solid var(--on-cream);
+  border-radius: 12px;
+  cursor: pointer;
+}
+.nav__toggle span { display: block; height: 2px; background: var(--on-cream); border-radius: 2px; }
+
+
+/* ==========================================================================
+   05. HERO  (cream)
+   ========================================================================== */
+.hero {
+  position: relative;
+  background: var(--cream);
+  padding-top: calc(72px + clamp(2.5rem, 6vw, 4.5rem));
+  padding-bottom: var(--section-y);
+  overflow: hidden;
+}
+
+/* rotated label pinned to the right edge */
+.hero__side {
+  position: absolute;
+  right: 1.1rem;
+  top: 50%;
+  transform: translateY(-50%) rotate(180deg);
+  writing-mode: vertical-rl;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--on-cream-dim);
+}
+
+.hero__inner {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: clamp(2.5rem, 6vw, 5rem);
+  align-items: center;
+}
+
+.hero__quote {
+  display: block;
+  font-family: var(--display);
+  font-size: 3.2rem;
+  font-weight: 800;
+  line-height: 0.4;
+  color: var(--on-cream);
+  margin: 1.4rem 0 1.6rem;
+}
+
+/* The headline — heavy rounded display face, tight leading */
+.hero__title {
+  font-family: var(--display);
+  font-size: clamp(2.5rem, 5.4vw, 4.1rem);
+  font-weight: 800;
+  line-height: 1.14;
+  letter-spacing: -0.015em;
+}
+
+.hero__sub {
+  max-width: 34rem;
+  font-size: 1.08rem;
+  color: var(--on-cream-mid);
+  margin-top: 1.5rem;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-top: 2.2rem;
+}
+
+/* -------- media column -------- */
+.hero__media {
+  position: relative;
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* big outlined circle peeking out behind the photo */
+.hero__circle {
+  position: absolute;
+  z-index: 0;
+  left: -14%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 88%;
+  aspect-ratio: 1;
+  border: 1.5px solid var(--cream-3);
+  border-radius: 50%;
+}
+
+/* solid card offset behind the photo, with a red left edge */
+.hero__shadowcard {
+  position: absolute;
+  z-index: 1;
+  left: 2%;
+  top: 8%;
+  width: 62%;
+  height: 88%;
+  background: var(--cream-2);
+  border-left: 4px solid var(--red);
+  border-radius: 6px;
+}
+
+.hero__media .frame { max-width: 380px; }
+
+/* doodle placement */
+.doodle--arrow  { top: 6%;  left: -18%; width: 58px; color: var(--on-cream); }
+.doodle--screen { top: -2%; left: 8%;   width: 54px; color: var(--on-cream); }
+.doodle--spark  { bottom: 12%; left: -14%; width: 34px; color: var(--on-cream-mid); }
+
+
+/* ==========================================================================
+   06. ABOUT ME  (dark)
+   ========================================================================== */
+.about {
+  position: relative;
+  background: var(--ink);
+  color: var(--on-dark);
+  padding-block: var(--section-y);
+  overflow: hidden;
+}
+
+/* faint blueprint grid, matching the reference */
+.about::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.028) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.028) 1px, transparent 1px);
+  background-size: 68px 68px;
+}
+
+.about__inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: clamp(2.5rem, 6vw, 5rem);
+  align-items: start;
+}
+
+.about__title {
+  font-family: var(--display);
+  font-size: clamp(2.3rem, 5vw, 3.7rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  margin: 0.6rem 0 1.5rem;
+}
+
+.about__copy {
+  max-width: 38rem;
+  font-size: 1.06rem;
+  color: var(--on-dark-mid);
+}
+
+/* -------- skills list -------- */
+.skills { margin-top: 2.6rem; max-width: 40rem; }
+
+.skill {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.15rem 0;
+  border-top: 1px solid var(--ink-line);
+}
+.skill:last-child { border-bottom: 1px solid var(--ink-line); }
+
+.skill__check {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 26px; height: 26px;
+  margin-top: 4px;
+  background: #4b463f;       /* muted by default */
+  color: #fff;
+  border-radius: 50%;
+}
+.skill__check--on { background: var(--red); }   /* first row highlighted */
+
+.skill__body { font-size: 0.98rem; line-height: 1.6; color: var(--on-dark-dim); }
+.skill__body strong {
+  display: block;
+  font-family: var(--display);
+  font-size: 1.28rem;
+  font-weight: 700;
+  color: var(--on-dark);
+  line-height: 1.3;
+  margin-bottom: 0.15rem;
+}
+
+/* -------- media column -------- */
+.about__media { position: relative; padding-top: 0.5rem; }
+.about__media .frame { max-width: 420px; margin-inline: auto; }
+
+.doodle--slashes { top: -1.5rem; right: -0.5rem; width: 40px; color: var(--red); }
+.doodle--curves  { bottom: 1rem; right: -1rem;   width: 50px; color: var(--red); }
+
+
+/* ==========================================================================
+   07. TECH STACK STRIP  (red)
+   Loudest band on the page — separates the dark about section from the
+   cream projects section.
+   ========================================================================== */
+.strip {
+  background: var(--red);
+  color: #fff;
+  padding-block: 2.6rem;
+}
+.strip__inner {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+}
+.strip__label {
+  flex: none;
+  font-family: var(--display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.15;
+}
+.strip__label span { font-weight: 500; opacity: 0.75; }
+
+.strip__list { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.strip__list li {
+  font-family: var(--display);
+  font-size: 1rem;
+  font-weight: 500;
+  border: 1.5px solid rgba(255, 255, 255, 0.5);
+  border-radius: 999px;
+  padding: 0.32rem 0.95rem 0.42rem;
+}
+
+
+/* ==========================================================================
+   08. PROJECTS  (cream)
+   Type here runs ~4px larger than the rest of the site, on purpose.
+   ========================================================================== */
+.projects {
+  background: var(--cream);
+  padding-block: var(--section-y);
+}
+
+.projects__inner {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: start;
+}
+
+/* -------- sticky left intro -------- */
+.projects__intro {
+  position: sticky;
+  top: 110px;
+}
+.projects__title {
+  font-family: var(--display);
+  font-size: clamp(2.1rem, 3.4vw, 2.9rem);
+  font-weight: 800;
+  line-height: 1.14;
+  letter-spacing: -0.015em;
+  margin: 1.1rem 0 1.1rem;
+}
+.projects__copy {
+  font-size: 1.04rem;
+  color: var(--on-cream-mid);
+  max-width: 26rem;
+}
+
+/* decorative counter */
+.counter {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin: 1.8rem 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--cream-3);
+}
+.counter__num {
+  font-family: var(--display);
+  font-size: 3.2rem;
+  font-weight: 800;
+  line-height: 0.9;
+  color: var(--red);
+}
+.counter__label {
+  font-size: 0.86rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--on-cream-mid);
+  line-height: 1.4;
+}
+
+.arrowlink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--display);
+  font-size: 1.02rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--red);
+  transition: gap .18s ease;
+}
+.arrowlink:hover { gap: 0.85rem; }
+
+.doodle--introspark { position: static; display: block; margin-top: 2.6rem; width: 42px; color: var(--red); }
+
+/* -------- the grid -------- */
+.pgrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(1.6rem, 3vw, 2.6rem);
+}
+
+.pcard { display: flex; flex-direction: column; }
+
+.pcard__head {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  font-family: var(--display);
+  font-weight: 700;
+}
+.pcard__num  { font-size: 1.05rem; color: var(--on-cream-dim); }
+.pcard__name {
+  font-size: 1.25rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.pcard__desc {
+  font-size: 1.02rem;
+  color: var(--on-cream-mid);
+  margin-top: 0.4rem;
+}
+
+/* short red rule under the description */
+.pcard__rule {
+  display: block;
+  width: 34px;
+  height: 3px;
+  background: var(--red);
+  margin: 0.9rem 0 1.1rem;
+}
+
+/* PLACEHOLDER frame — swap the div for an <img> and this styling still fits */
+.pcard__shot {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  background: rgba(255, 255, 255, 0.28);
+  border: 2px dashed var(--on-cream-dim);
+  border-radius: 8px;
+}
+.pcard__shot span {
+  font-family: var(--display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--on-cream-mid);
+}
+.pcard__shot img { width: 100%; height: 100%; object-fit: cover; border-radius: 6px; }
+
+.pcard__label {
+  font-family: var(--display);
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--on-cream);
+  border-top: 1px solid var(--cream-3);
+  padding-top: 0.85rem;
+  margin-top: 1.1rem;
+}
+.pcard__val {
+  font-size: 1rem;
+  color: var(--on-cream-mid);
+  margin-top: 0.2rem;
+}
+
+.pcard__link {
+  align-self: flex-start;
+  font-family: var(--display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--on-cream);
+  border-bottom: 2px solid var(--on-cream);
+  margin-top: auto;              /* pins the link to the bottom of the card */
+  padding-top: 1.3rem;
+  transition: color .18s ease, border-color .18s ease;
+}
+.pcard__link:hover { color: var(--red); border-color: var(--red); }
+
+
+/* ==========================================================================
+   09. CONTACT  (dark)
+   ========================================================================== */
+.contact {
+  background: var(--ink);
+  color: var(--on-dark);
+  padding-block: var(--section-y);
+  text-align: center;
+}
+
+.contact__kicker {
+  font-size: 0.86rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+.contact__title {
+  font-family: var(--display);
+  font-size: clamp(2.6rem, 7vw, 5rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  margin: 0.7rem 0 2.4rem;
+}
+
+/* -------- two-option pill -------- */
+.pill {
+  display: inline-flex;
+  gap: 0.5rem;
+  padding: 0.45rem;
+  background: var(--ink-2);
+  border: 1px solid var(--ink-line);
+  border-radius: 999px;
+}
+.pill__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-width: 200px;
+  font-family: var(--display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  border-radius: 999px;
+  padding: 0.8rem 1.6rem 0.9rem;
+  transition: background-color .18s ease, color .18s ease;
+}
+.pill__btn--red { background: var(--red); color: #fff; }
+.pill__btn--red:hover { background: var(--red-dark); }
+
+.pill__btn--ghost { border: 1.5px solid var(--on-dark-dim); color: var(--on-dark); }
+.pill__btn--ghost:hover { background: rgba(255,255,255,0.07); }
+
+/* -------- email / phone row -------- */
+.reachrow {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 2.2rem;
+  margin: 2.2rem 0 3rem;
+}
+.reachrow li { display: inline-flex; align-items: center; gap: 0.6rem; }
+.reachrow a { color: var(--on-dark-mid); transition: color .18s ease; }
+.reachrow a:hover { color: var(--on-dark); }
+
+/* -------- form -------- */
+.form {
+  max-width: 640px;
+  margin-inline: auto;
+  display: grid;
+  gap: 1.1rem;
+  padding: clamp(1.5rem, 4vw, 2.4rem);
+  background: var(--ink-2);
+  border: 1px solid var(--ink-line);
+  border-radius: 20px;
+  text-align: left;
+}
+.form__head {
+  font-family: var(--display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 0.2rem;
+}
+.form__row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; }
+
+.field { display: grid; gap: 0.45rem; }
+.field label {
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--on-dark-dim);
+}
+.field input,
+.field textarea {
+  width: 100%;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--ink-line);
+  border-radius: 12px;
+  padding: 0.85rem 1rem;
+  font-size: 1rem;
+  transition: border-color .18s ease, background-color .18s ease;
+}
+.field textarea { resize: vertical; min-height: 130px; }
+.field input::placeholder, .field textarea::placeholder { color: var(--on-dark-dim); }
+.field input:focus, .field textarea:focus {
+  outline: none;
+  background: rgba(255,255,255,0.07);
+  border-color: var(--red);
+}
+.form .btn { margin-top: 0.3rem; }
+.form__note {
+  font-size: 0.92rem;
+  color: var(--on-dark-mid);
+  text-align: center;
+  min-height: 1.2em;
+}
+
+/* -------- social cards -------- */
+.sociallist {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  max-width: 900px;
+  margin: 3rem auto 0;
+  border-top: 1px solid var(--ink-line);
+  border-left: 1px solid var(--ink-line);
+}
+.sociallist li { border-right: 1px solid var(--ink-line); border-bottom: 1px solid var(--ink-line); }
+.sociallist a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.2rem 1.4rem;
+  text-align: left;
+  transition: background-color .18s ease;
+}
+.sociallist a:hover { background: rgba(255,255,255,0.04); }
+.sociallist__txt { font-size: 0.9rem; color: var(--on-dark-dim); }
+.sociallist__txt strong {
+  display: block;
+  font-family: var(--display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--on-dark);
+}
+.sociallist__ico {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px; height: 40px;
+  border: 1px solid var(--ink-line);
+  border-radius: 10px;
+  color: var(--on-dark);
+}
+
+
+/* ==========================================================================
+   10. FOOTER  (dark)
+   ========================================================================== */
+.footer {
+  background: var(--ink);
+  color: var(--on-dark);
+  border-top: 1px solid var(--ink-line);
+  padding-block: 1.8rem;
+}
+.footer__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem;
+  flex-wrap: wrap;
+}
+.footer__name { font-family: var(--display); font-size: 1.15rem; font-weight: 700; }
+.footer__copy { font-size: 0.9rem; color: var(--on-dark-dim); }
+.footer__links { display: flex; flex-wrap: wrap; gap: 1.3rem; font-size: 0.92rem; }
+.footer__links a { color: var(--on-dark-mid); transition: color .18s ease; }
+.footer__links a:hover { color: var(--red); }
+
+
+/* ==========================================================================
+   11. RESPONSIVE
+   Breakpoints: 1080 (projects 3->2), 900 (mobile nav + single column),
+   600 (tightest).
+   ========================================================================== */
+
+@media (max-width: 1080px) {
+  .projects__inner { grid-template-columns: 260px 1fr; }
+  .pgrid           { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 900px) {
+
+  /* --- mobile nav --- */
+  .nav__toggle { display: flex; }
+  .nav__menu {
+    position: absolute;
+    top: 72px; left: 0; right: 0;
+    display: none;                 /* switched to grid by script.js */
+    grid-auto-flow: row;
+    gap: 0.3rem;
+    padding: 1rem var(--gutter) 1.5rem;
+    background: var(--cream);
+    border-bottom: 1px solid var(--cream-3);
+  }
+  .nav__menu.is-open { display: grid; }
+  .nav__menu a { padding: 0.55rem 0; font-size: 1.1rem; }
+  .nav__menu .btn { margin-top: 0.6rem; }
+
+  /* --- single column --- */
+  .hero__inner,
+  .about__inner    { grid-template-columns: 1fr; }
+  .projects__inner { grid-template-columns: 1fr; }
+
+  .projects__intro { position: static; }
+  .doodle--introspark { display: none; }
+
+  .hero__side { display: none; }
+  .hero__media { justify-content: flex-start; padding-top: 2.5rem; }
+  .hero__media .frame { max-width: 340px; }
+
+  /* No room to offset these behind the photo at this width — they end up
+     sitting on top of it, so they are dropped on small screens. */
+  .hero__circle,
+  .hero__shadowcard,
+  .doodle--spark { display: none; }
+
+  .doodle--arrow  { left: auto; right: 4%;  top: 0; }
+  .doodle--screen { left: auto; right: 28%; top: -0.5rem; }
+
+  .about__media { margin-top: 2.5rem; }
+  .about__media .frame { margin-inline: 0; }
+
+  .strip__inner { flex-direction: column; align-items: flex-start; gap: 1.2rem; }
+  .strip__label br { display: none; }
+  .strip__label span::before { content: " "; }
+}
+
+@media (max-width: 600px) {
+  .pgrid      { grid-template-columns: 1fr; }
+  .form__row  { grid-template-columns: 1fr; }
+  .sociallist { grid-template-columns: 1fr; }
+
+  .pill { display: flex; flex-direction: column; border-radius: 26px; }
+  .pill__btn { min-width: 0; }
+
+  .reachrow { flex-direction: column; gap: 0.9rem; }
+  .footer__inner { flex-direction: column; align-items: flex-start; }
+}
