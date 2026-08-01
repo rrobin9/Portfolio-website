@@ -20,6 +20,16 @@ Update this section at the end of every session
 Built and redesigned (session 1). Files: index.html, style.css, script.js.
 Static, no build tools, opens directly by double clicking index.html.
 
+DEPLOYMENT (session 2)
+Live at https://rrobin9.github.io/Portfolio-website/ — GitHub Pages, serving
+branch main from the repo root.
+This folder is now a git repo wired to https://github.com/rrobin9/Portfolio-website.
+Before session 2 it was not a repo at all, and the only file ever uploaded to
+GitHub was an old draft of index.html, so the live page rendered unstyled.
+To publish any future change: git add -A, git commit, git push. Do NOT upload
+files through the GitHub web UI — that is how the CSS went missing the first time.
+Note the repo is PUBLIC, and claude.md plus references/ are committed to it.
+
 DESIGN DIRECTION — IMPORTANT
 The black and white version was rejected. The current design follows the
 screenshots of the earlier site that Robin shared in chat, NOT the png files
